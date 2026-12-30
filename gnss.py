@@ -55,6 +55,15 @@ def find_receiver(timeout_ms=10000):
 def handle_line(line):
     """1 行分(改行を除いた bytes)を受け取る"""
     print("line:", line)
+    sep_line = line.split(b",")
+
+    lat_dmm = float(sep_line[2])
+    lat = (lat_dmm // 100) + (lat_dmm % 100) / 60
+
+    lon_dmm = float(sep_line[4])
+    lon = (lon_dmm // 100) + (lon_dmm % 100) / 60
+
+    show("lat:" + str(lat) + "\nlon:" + str(lon))
 
 
 def on_data(chunk):
